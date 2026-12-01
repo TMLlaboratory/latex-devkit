@@ -11,7 +11,7 @@
 このリポジトリは任意の場所に clone する。実行時に使うディレクトリ（`projects/`、`.secrets/`）はすべて clone 先の **内部** に置かれ、gitignore されている。
 
 ```text
-<anywhere>/latex-devkit/           # git clone git@github.com:YosukeIida/latex-devkit.git
+<anywhere>/latex-devkit/           # git clone git@github.com:TMLlaboratory/latex-devkit.git
   projects/
     <project>/                     # 各 TeX 原稿（コミットしない）
   .secrets/.olauth                 # localleaf の cookie（コミットしない）
@@ -151,7 +151,7 @@ make zed-init PROJ=my-paper
 取り込む前に中身を確認できる。
 
 ```bash
-gh skill preview YosukeIida/latex-devkit latex-devkit
+gh skill preview TMLlaboratory/latex-devkit latex-devkit
 ```
 
 配置は各自の管理方式に任せる。git や Nix で dotfiles を管理しているなら、

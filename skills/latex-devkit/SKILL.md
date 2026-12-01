@@ -7,9 +7,9 @@ description: latex-devkit を使って LaTeX を Docker でビルドする操作
 
 ## 前提
 
-このスキルは [latex-devkit](https://github.com/YosukeIida/latex-devkit) を
+このスキルは [latex-devkit](https://github.com/TMLlaboratory/latex-devkit) を
 ローカルに clone してあることを想定する。clone 先のパスを `$LATEX_DEVKIT_DIR`
-として参照する（例: `~/workspace/github.com/YosukeIida/latex-devkit`）。
+として参照する（例: `~/workspace/github.com/TMLlaboratory/latex-devkit`）。
 
 Docker + TeX Live によるローカルビルド環境。
 

@@ -11,7 +11,7 @@ Portable LaTeX build and sync toolkit for a split workspace layout.
 Clone this repo anywhere. All runtime directories (`projects/`, `.secrets/`) live **inside** the cloned directory and are gitignored.
 
 ```text
-<anywhere>/latex-devkit/           # git clone git@github.com:YosukeIida/latex-devkit.git
+<anywhere>/latex-devkit/           # git clone git@github.com:TMLlaboratory/latex-devkit.git
   projects/
     <project>/                     # each TeX manuscript (not committed)
   .secrets/.olauth                 # localleaf cookie (not committed)
@@ -151,7 +151,7 @@ This repository bundles a Claude Code skill for operating latex-devkit at
 inspect it before adopting it:
 
 ```bash
-gh skill preview YosukeIida/latex-devkit latex-devkit
+gh skill preview TMLlaboratory/latex-devkit latex-devkit
 ```
 
 How you install it is up to you. If you manage your dotfiles with git or Nix, prefer
