@@ -17,17 +17,13 @@ Clone this repo anywhere. All runtime directories (`projects/`, `.secrets/`) liv
   .secrets/.olauth                 # localleaf cookie (not committed)
 ```
 
-`WORKSPACE_ROOT` defaults to the `latex-devkit` directory itself. Override if needed:
-
-```bash
-make up WORKSPACE_ROOT=/some/other/path
-```
+`WORKSPACE_ROOT` defaults to the `latex-devkit` directory itself. The Makefile accepts `WORKSPACE_ROOT=`, but editor builds (`bin/latexmk-docker`) always use the default. To keep projects elsewhere, set `LATEX_PROJECTS_DIR` instead (see below).
 
 ## Design
 
 - Build infrastructure lives in `latex-devkit` (this repo).
 - Manuscripts live in `projects/*` inside the workspace root (gitignored).
-- Local compile uses a long-running Docker service (`texd`) based on a prebuilt TeX Live image.
+- Local compile runs in a prebuilt TeX Live image. `make build-local` uses a throwaway container (`docker compose run --rm`). Builds through `bin/latexmk-docker` (editor builds and `make watch-local`) exec into the long-running `texd` service for projects under `latex-devkit/projects/`, and use a throwaway container for projects elsewhere.
 - Overleaf sync is primarily git-remote based (`origin` + optional `overleaf`).
 - `localleaf (lleaf)` remains available as a fallback.
 
@@ -115,7 +111,7 @@ make vscode-init PROJ=my-paper
 
 4. Open `<WORKSPACE_ROOT>/projects/my-paper` in VS Code and press `Cmd+S` on a `.tex` file to build.
 
-The configured tool calls `latex-devkit/bin/latexmk-docker`, which compiles inside `texd` via `docker compose exec`.
+The configured tool calls `latex-devkit/bin/latexmk-docker`. For projects under `latex-devkit/projects/` it compiles inside `texd` via `docker compose exec`; for projects elsewhere it starts a throwaway container (`docker compose run --rm`), so `make up` is not needed.
 
 ## Zed + zed-latex (host)
 
@@ -195,19 +191,19 @@ make lleaf-push PROJ=my-paper
 make lleaf-download PROJ=my-paper
 ```
 
-### PROJECTS_DIR — change where projects live
+### LATEX_PROJECTS_DIR — change where projects live
 
-Defaults to `<WORKSPACE_ROOT>/projects/`. To use an arbitrary location (e.g. a dedicated Overleaf directory), pass `PROJECTS_DIR=`.
+Defaults to `<WORKSPACE_ROOT>/projects/`. To use an arbitrary location (e.g. a dedicated Overleaf directory), pass `LATEX_PROJECTS_DIR=`.
 
 ```bash
-make lleaf-pull PROJ=my-paper PROJECTS_DIR=~/workspace/overleaf-projects
-make lleaf-push PROJ=my-paper PROJECTS_DIR=~/workspace/overleaf-projects
+make lleaf-pull PROJ=my-paper LATEX_PROJECTS_DIR=$HOME/workspace/overleaf-projects
+make lleaf-push PROJ=my-paper LATEX_PROJECTS_DIR=$HOME/workspace/overleaf-projects
 ```
 
 To avoid passing it every time, add it to `.envrc`:
 
 ```bash
-echo 'export PROJECTS_DIR=$HOME/workspace/overleaf-projects' >> .envrc
+echo 'export LATEX_PROJECTS_DIR=$HOME/workspace/overleaf-projects' >> .envrc
 direnv allow
 ```
 

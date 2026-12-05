@@ -17,17 +17,13 @@
   .secrets/.olauth                 # localleaf の cookie（コミットしない）
 ```
 
-`WORKSPACE_ROOT` のデフォルトは `latex-devkit` ディレクトリ自身。変更する場合は上書きできる：
-
-```bash
-make up WORKSPACE_ROOT=/some/other/path
-```
+`WORKSPACE_ROOT`のデフォルトは`latex-devkit`ディレクトリ自身である．Makefileは`WORKSPACE_ROOT=`を受け付けるが，エディタからのビルド（`bin/latexmk-docker`）は常にデフォルトを使う．プロジェクトを別の場所に置くときは，代わりに`LATEX_PROJECTS_DIR`を指定する（後述）．
 
 ## 設計方針
 
 - ビルド基盤は `latex-devkit`（このリポジトリ）に置く。
 - 原稿は workspace root の `projects/*` に置く（gitignore 済み）。
-- ローカルコンパイルは、事前ビルド済み TeX Live イメージをベースにした常駐 Docker サービス（`texd`）で行う。
+- ローカルコンパイルは事前ビルド済みのTeX Liveイメージで行う．`make build-local`は使い捨てのコンテナ（`docker compose run --rm`）で動く．`bin/latexmk-docker`を通るビルド（エディタからのビルドと`make watch-local`）は，`latex-devkit/projects/`の下のプロジェクトでは常駐のサービス（`texd`）に`exec`し，それ以外の場所のプロジェクトでは使い捨てのコンテナで動く．
 - Overleaf 同期は基本的に git remote ベース（`origin` + 任意の `overleaf`）。
 - `localleaf (lleaf)` はフォールバックとして利用可能。
 
@@ -115,7 +111,7 @@ make vscode-init PROJ=my-paper
 
 4. `<WORKSPACE_ROOT>/projects/my-paper` を VS Code で開き、`.tex` ファイル上で `Cmd+S` を押すとビルドされる。
 
-設定されているツールは `latex-devkit/bin/latexmk-docker` を呼び、`docker compose exec` 経由で `texd` コンテナ内でコンパイルされる。
+設定されているツールは`latex-devkit/bin/latexmk-docker`を呼ぶ．`latex-devkit/projects/`の下のプロジェクトは，`docker compose exec`で`texd`コンテナ内でコンパイルされる．それ以外の場所のプロジェクトは使い捨てのコンテナ（`docker compose run --rm`）でコンパイルされるので，`make up`は不要である．
 
 ## Zed + zed-latex（ホスト側）
 
@@ -195,19 +191,19 @@ make lleaf-push PROJ=my-paper
 make lleaf-download PROJ=my-paper
 ```
 
-### PROJECTS_DIR — プロジェクトの置き場所を変える
+### LATEX_PROJECTS_DIR — プロジェクトの置き場所を変える
 
-デフォルトは `<WORKSPACE_ROOT>/projects/`。Overleaf 専用ディレクトリなど任意の場所を使う場合は `PROJECTS_DIR=` で指定する。
+デフォルトは`<WORKSPACE_ROOT>/projects/`である．Overleaf専用ディレクトリなど任意の場所を使う場合は`LATEX_PROJECTS_DIR=`で指定する．
 
 ```bash
-make lleaf-pull PROJ=my-paper PROJECTS_DIR=~/workspace/overleaf-projects
-make lleaf-push PROJ=my-paper PROJECTS_DIR=~/workspace/overleaf-projects
+make lleaf-pull PROJ=my-paper LATEX_PROJECTS_DIR=$HOME/workspace/overleaf-projects
+make lleaf-push PROJ=my-paper LATEX_PROJECTS_DIR=$HOME/workspace/overleaf-projects
 ```
 
 毎回入力するのが手間な場合は `.envrc` に追記しておく。
 
 ```bash
-echo 'export PROJECTS_DIR=$HOME/workspace/overleaf-projects' >> .envrc
+echo 'export LATEX_PROJECTS_DIR=$HOME/workspace/overleaf-projects' >> .envrc
 direnv allow
 ```
 
