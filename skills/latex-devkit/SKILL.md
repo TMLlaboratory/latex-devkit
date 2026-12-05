@@ -66,4 +66,5 @@ $pdf_mode  = 3;
 | エラー | 原因 | 対処 |
 |---|---|---|
 | `project not found: .../projects/<PROJ>` | `LATEX_PROJECTS_DIR`が未指定または間違い | `LATEX_PROJECTS_DIR=$PAPERS`を渡す |
+| `requested image's platform (linux/amd64) does not match the detected host platform` | 既定のイメージ（`texlive/texlive:TL2024-historic`）はamd64版だけで，Apple Silicon（arm64）ではこの警告が出る | 警告のみ．pull・runが失敗したときは，READMEの「Apple Silicon」の注記に従い`DOCKER_DEFAULT_PLATFORM=linux/amd64`を付けて流し直す |
 | `Overfull \hbox` | 行幅オーバー | 警告のみ．PDFは生成される |
